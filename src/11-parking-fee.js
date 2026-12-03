@@ -33,5 +33,39 @@
  * @returns {number} Parking fee or -1 for invalid input
  */
 export function calculateParkingFee(hours, vehicleType) {
-  // Your code here
+  if (hours <= 0) {
+    return -1;
+  }
+
+  if (
+    vehicleType !== "car" &&
+    vehicleType !== "motorcycle" &&
+    vehicleType !== "bus"
+  ) {
+    return -1;
+  }
+
+  hours = Math.ceil(hours);
+
+  let firstHourRate;
+  let additionalRate;
+  let dailyMaximum;
+
+  if (vehicleType === "car") {
+    firstHourRate = 5;
+    additionalRate = 3;
+    dailyMaximum = 30;
+  } else if (vehicleType === "motorcycle") {
+    firstHourRate = 3;
+    additionalRate = 2;
+    dailyMaximum = 18;
+  } else {
+    firstHourRate = 10;
+    additionalRate = 7;
+    dailyMaximum = 60;
+  }
+
+  let fee = firstHourRate + (hours - 1) * additionalRate;
+
+  return Math.min(fee, dailyMaximum);
 }
